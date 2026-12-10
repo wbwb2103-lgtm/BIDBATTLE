@@ -1,0 +1,6 @@
+import{c as s,j as e,L as t}from"./index-BE_AA62H.js";/**
+ * @license lucide-react v0.475.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const a=[["path",{d:"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z",key:"9ktpf1"}],["circle",{cx:"12",cy:"12",r:"10",key:"1mglay"}]],r=s("Compass",a);function c(){return e.jsxs("div",{className:"mx-auto flex min-h-[calc(100dvh-14rem)] max-w-xl flex-col items-center justify-center px-4 py-16 text-center",children:[e.jsx("div",{className:"flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--surface-elevated)] text-[var(--brand-blue)]",children:e.jsx(r,{className:"h-8 w-8","aria-hidden":"true"})}),e.jsx("h1",{className:"mt-5 text-3xl font-extrabold",children:"Page Not Found"}),e.jsx("p",{className:"mt-2 text-sm text-[var(--text-secondary)]",children:"The auction or page you requested could not be found."}),e.jsxs("div",{className:"mt-6 flex gap-3",children:[e.jsx(t,{to:"/",className:"rounded-xl border border-[var(--border-strong)] px-5 py-2.5 text-sm font-semibold",children:"Back Home"}),e.jsx(t,{to:"/auctions",className:"rounded-xl bg-[var(--brand-blue)] px-5 py-2.5 text-sm font-bold text-white",children:"Browse Auctions"})]})]})}export{c as NotFound};

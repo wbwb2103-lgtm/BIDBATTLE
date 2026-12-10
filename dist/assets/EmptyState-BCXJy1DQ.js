@@ -1,0 +1,6 @@
+import{c,j as e}from"./index-BE_AA62H.js";/**
+ * @license lucide-react v0.475.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const d=[["path",{d:"M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14",key:"e7tb2h"}],["path",{d:"m7.5 4.27 9 5.15",key:"1c824w"}],["polyline",{points:"3.29 7 12 12 20.71 7",key:"ousv84"}],["line",{x1:"12",x2:"12",y1:"22",y2:"12",key:"a4e8g8"}],["circle",{cx:"18.5",cy:"15.5",r:"2.5",key:"b5zd12"}],["path",{d:"M20.27 17.27 22 19",key:"1l4muz"}]],l=c("PackageSearch",d);function n({title:a,description:r,icon:s,action:t}){return e.jsxs("div",{className:"flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-card)] px-6 py-12 text-center",children:[e.jsx("div",{className:"mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface-elevated)] text-[var(--text-secondary)]",children:s??e.jsx(l,{className:"h-6 w-6","aria-hidden":"true"})}),e.jsx("h3",{className:"text-base font-bold text-[var(--text-primary)]",children:a}),e.jsx("p",{className:"mt-1.5 max-w-md text-sm text-[var(--text-secondary)]",children:r}),t&&e.jsx("div",{className:"mt-5",children:t})]})}export{n as E};
