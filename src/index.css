@@ -1,0 +1,279 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #05070b;
+  --color-brand-blue: #35b8f4;
+  --color-brand-gold: #f59e0b;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Native light/dark color-scheme orchestration synced with <meta name="color-scheme"> */
+:root {
+  color-scheme: light dark;
+
+  --surface-page: light-dark(#f5f7fa, #05070b);
+  --surface-card: light-dark(#ffffff, rgb(11 14 19 / 0.86));
+  --surface-elevated: light-dark(#eef2f7, rgb(17 23 33 / 0.92));
+  --surface-inset: light-dark(#f8fafc, #080b10);
+  --surface-hero: radial-gradient(ellipse at 72% 28%, #0b2a46 0%, #07101c 38%, #05070b 75%);
+
+  --text-primary: light-dark(#0f172a, #f5f7fb);
+  --text-secondary: light-dark(#475569, #a3adbd);
+  --text-muted: light-dark(#64748b, #778294);
+
+  --border-subtle: light-dark(#e2e8f0, #202936);
+  --border-strong: light-dark(#cbd5e1, #354151);
+
+  --brand-primary: light-dark(#111827, #0b0e13);
+  --brand-blue: light-dark(#2563eb, #43b9f4);
+  --brand-blue-hover: light-dark(#1d4ed8, #74d0ff);
+  --brand-gold: light-dark(#d97706, #f59e0b);
+  --brand-gold-soft: light-dark(#fef3c7, rgba(245, 158, 11, 0.16));
+
+  --status-success: light-dark(#15803d, #4ade80);
+  --status-success-bg: light-dark(#dcfce7, rgba(34, 197, 94, 0.16));
+  --status-danger: light-dark(#b91c1c, #f87171);
+  --status-danger-bg: light-dark(#fee2e2, rgba(239, 68, 68, 0.16));
+  --status-warning: light-dark(#b45309, #fbbf24);
+  --status-warning-bg: light-dark(#fef3c7, rgba(245, 158, 11, 0.16));
+
+  --color-scrollbar-track: light-dark(#e2e8f0, #0f172a);
+  --color-scrollbar-thumb: light-dark(#94a3b8, #475569);
+  scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
+  accent-color: var(--brand-blue);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--surface-page);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--surface-page);
+    background-image: radial-gradient(ellipse 44rem 30rem at 83% 4%, color-mix(in srgb, var(--brand-blue) 8%, transparent), transparent 72%), radial-gradient(ellipse 36rem 24rem at 7% 38%, color-mix(in srgb, var(--brand-blue) 4%, transparent), transparent 75%);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  input, select, textarea {
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--brand-blue);
+    outline-offset: 2px;
+  }
+}
+
+/* Native <dialog> modal scroll-lock and top-layer styling */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+  border-radius: 1rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+  max-width: min(32rem, calc(100dvw - 2rem));
+  width: 100%;
+  padding: 0;
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Native popover toast container & fallback support */
+[popover]:is(:popover-open, .\:popover-open) {
+  display: block;
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* Validation feedback ONLY after user interaction (:user-invalid) */
+.bb-input:is(:user-invalid, .user-invalid-fallback),
+.bb-input[aria-invalid="true"] {
+  border-color: var(--status-danger);
+  background-color: var(--status-danger-bg);
+}
+
+/* Keep assistive text accessible while visually hidden */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Responsive accessible table container */
+.bb-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.bb-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.bb-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background-color: var(--surface-elevated);
+}
+
+@container (width < 640px) {
+  .bb-table--stackable,
+  .bb-table--stackable thead,
+  .bb-table--stackable tbody,
+  .bb-table--stackable tr,
+  .bb-table--stackable th,
+  .bb-table--stackable td {
+    display: block;
+  }
+
+  .bb-table--stackable thead {
+    display: none;
+  }
+
+  .bb-table--stackable tbody tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
+    padding: 0.75rem;
+    background-color: var(--surface-card);
+  }
+
+  .bb-table--stackable tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px dashed var(--border-subtle);
+  }
+
+  .bb-table--stackable tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  .bb-table--stackable tbody td[data-label]::before {
+    content: attr(data-label);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+  }
+}
+
+/* Tabular numerals for live countdown timers and currency */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pulse-bid {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(37, 99, 235, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+  }
+}
+
+.animate-bid-pulse {
+  animation: pulse-bid 1.2s ease-out;
+}
+
+/* Admin console surface details */
+.admin-welcome {
+  background-image: radial-gradient(ellipse at 92% 4%, color-mix(in srgb, var(--brand-blue) 8%, transparent), transparent 38%);
+}
+
+.admin-stat-icon,
+.admin-queue-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.7rem;
+}
+
+.admin-stat-icon--blue { color: #2563eb; background: rgb(37 99 235 / 0.1); }
+.admin-stat-icon--violet { color: #7c3aed; background: rgb(124 58 237 / 0.1); }
+.admin-stat-icon--green { color: #15803d; background: rgb(22 163 74 / 0.1); }
+.admin-stat-icon--amber { color: #b45309; background: rgb(217 119 6 / 0.12); }
+
+.admin-queue-icon { width: 2.25rem; height: 2.25rem; border-radius: 0.8rem; }
+.admin-tabs { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+
+/* Shared dark-glass language inspired by the supplied reference. */
+.glass-panel {
+  border: 1px solid color-mix(in srgb, var(--border-strong) 65%, transparent);
+  background: color-mix(in srgb, var(--surface-card) 84%, transparent);
+  box-shadow: 0 18px 55px rgb(0 0 0 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.035);
+  backdrop-filter: blur(18px);
+}
+
+.bb-table thead th { background-color: var(--surface-elevated); }
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .admin-stat-icon--blue { color: #67caff; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .admin-stat-icon--violet { color: #b398ff; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .admin-stat-icon--green { color: #62d79b; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .admin-stat-icon--amber { color: #ffd17a; }
+}
+
+@media (max-width: 640px) {
+  .admin-console { min-width: 0; }
+  .admin-queue-card { min-width: 0; }
+  .admin-tab { min-height: 2.65rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
